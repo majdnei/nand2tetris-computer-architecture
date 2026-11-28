@@ -1,0 +1,109 @@
+class Math {
+    static Array powers_of_two;
+
+    function void init() {
+        let powers_of_two = Array.new(16);
+        let powers_of_two[0] = 1;
+        let powers_of_two[1] = 2;
+        let powers_of_two[2] = 4;
+        let powers_of_two[3] = 8;
+        let powers_of_two[4] = 16;
+        let powers_of_two[5] = 32;
+        let powers_of_two[6] = 64;
+        let powers_of_two[7] = 128;
+        let powers_of_two[8] = 256;
+        let powers_of_two[9] = 512;
+        let powers_of_two[10] = 1024;
+        let powers_of_two[11] = 2048;
+        let powers_of_two[12] = 4096;
+        let powers_of_two[13] = 8192;
+        let powers_of_two[14] = 16384;
+        let powers_of_two[15] = 16384 + 16384;
+        return;
+    }
+
+    function boolean bit(int x, int i) {
+        return ~((x & powers_of_two[i]) = 0);
+    }
+
+    function int abs(int x) {
+        if (x < 0) {
+            return -x;
+        }
+        return x;
+    }
+
+    function int multiply(int x, int y) {
+        var int sum, shiftedx, i;
+        let sum = 0;
+        let shiftedx = x;
+        let i = 0;
+        while (i < 16) {
+            if (Math.bit(y, i)) {
+                let sum = sum + shiftedx;
+            }
+            let shiftedx = shiftedx + shiftedx;
+            let i = i + 1;
+        }
+        return sum;
+    }
+
+    function int divide(int x, int y) {
+        var int abs_x, abs_y, res;
+        if (y = 0) {
+            do Sys.error(3);
+        }
+        let abs_x = Math.abs(x);
+        let abs_y = Math.abs(y);
+        let res = Math.do_divide(abs_x, abs_y);
+        if (((x < 0) & (y > 0)) | ((x > 0) & (y < 0))) {
+            return -res;
+        }
+        return res;
+    }
+
+    function int do_divide(int x, int y) {
+        var int q, temp;
+        if ((y > x) | (y < 0)) {
+            return 0;
+        }
+        let q = Math.do_divide(x, y + y);
+        let temp = x - ((q + q) * y);
+        if (~(temp < y)) {
+            return (q + q) + 1;
+        }
+        return q + q;
+    }
+
+    function int sqrt(int x) {
+        var int y, j, temp, temp_sq;
+        if (x < 0) {
+            do Sys.error(4);
+        }
+        let y = 0;
+        let j = 7;
+        while (~(j < 0)) {
+            let temp = y + powers_of_two[j];
+            let temp_sq = temp * temp;
+            if ((~(temp_sq > x)) & (temp_sq > 0)) {
+                let y = temp;
+            }
+            let j = j - 1;
+        }
+        return y;
+    }
+
+    function int max(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        return b;
+    }
+
+    function int min(int a, int b) {
+        if (a < b) {
+            return a;
+        }
+        return b;
+    }
+}

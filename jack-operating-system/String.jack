@@ -1,0 +1,134 @@
+class String {
+    field Array buffer;
+    field int max_len;
+    field int current_len;
+
+    constructor String new(int maxLength) {
+        if (maxLength < 0) {
+            do Sys.error(14);
+        }
+        let max_len = maxLength;
+        let current_len = 0;
+        if (maxLength > 0) {
+            let buffer = Array.new(maxLength);
+        } else {
+            let buffer = null;
+        }
+        return this;
+    }
+
+    method void dispose() {
+        if (~(buffer = null)) {
+            do buffer.dispose();
+        }
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method int length() {
+        return current_len;
+    }
+
+    method char charAt(int j) {
+        if ((j < 0) | (j = current_len) | (j > current_len)) {
+            do Sys.error(15);
+        }
+        return buffer[j];
+    }
+
+    method void setCharAt(int j, char c) {
+        if ((j < 0) | (j = current_len) | (j > current_len)) {
+            do Sys.error(16);
+        }
+        let buffer[j] = c;
+        return;
+    }
+
+    method String appendChar(char c) {
+        if (current_len = max_len) {
+            do Sys.error(17);
+        }
+        let buffer[current_len] = c;
+        let current_len = current_len + 1;
+        return this;
+    }
+
+    method void eraseLastChar() {
+        if (current_len = 0) {
+            do Sys.error(18);
+        }
+        let current_len = current_len - 1;
+        return;
+    }
+
+    method int intValue() {
+        var int val, i, d;
+        var boolean is_neg;
+        let val = 0;
+        let i = 0;
+        let is_neg = false;
+        if ((current_len > 0) & (buffer[0] = 45)) {
+            let is_neg = true;
+            let i = 1;
+        }
+        while (i < current_len) {
+            let d = buffer[i] - 48;
+            if ((d < 0) | (d > 9)) {
+                if (is_neg) {
+                    return -val;
+                }
+                return val;
+            }
+            let val = (val * 10) + d;
+            let i = i + 1;
+        }
+        if (is_neg) {
+            return -val;
+        }
+        return val;
+    }
+
+    method void setInt(int val) {
+        let current_len = 0;
+        if (val < 0) {
+            if (max_len = 0) {
+                do Sys.error(19);
+            }
+            do appendChar(45);
+            let val = -val;
+        }
+        do do_set_int(val);
+        return;
+    }
+
+    method void do_set_int(int val) {
+        var int next_val, last_digit;
+        let next_val = val / 10;
+        let last_digit = val - (next_val * 10);
+        if (val < 10) {
+            if (current_len = max_len) {
+                do Sys.error(19);
+            }
+            do appendChar(last_digit + 48);
+        } else {
+            do do_set_int(next_val);
+            if (current_len = max_len) {
+                do Sys.error(19);
+            }
+            do appendChar(last_digit + 48);
+        }
+        return;
+    }
+
+    function char newLine() {
+        return 128;
+    }
+
+    function char backSpace() {
+        return 129;
+    }
+
+    function char doubleQuote() {
+        return 34;
+    }
+}
